@@ -83,22 +83,22 @@ nyord-vpn go US
 
 ## Package structure
 
-| Path | Purpose |
-|------|---------|
-| `core/client.py` | `Client` — the high-level entry point that coordinates everything |
-| `api/api.py` | NordVPN v2 API client with per-instance caching |
-| `api/v2_servers.py` | Typed models and fetch for the v2 servers endpoint |
-| `network/server.py` | Server discovery, validation, and load-based selection |
-| `network/vpn.py` | OpenVPN subprocess lifecycle and IP verification |
-| `storage/state.py` | Persist and restore connection state |
-| `utils/templates.py` | Locate and cache the bundled `.ovpn` config files |
-| `exceptions.py` | `VPNError`, `VPNConnectionError`, `VPNAPIError`, and friends |
+| Path                 | Purpose                                                           |
+| -------------------- | ----------------------------------------------------------------- |
+| `core/client.py`     | `Client` — the high-level entry point that coordinates everything |
+| `api/api.py`         | NordVPN v2 API client with per-instance caching                   |
+| `api/v2_servers.py`  | Typed models and fetch for the v2 servers endpoint                |
+| `network/server.py`  | Server discovery, validation, and load-based selection            |
+| `network/vpn.py`     | OpenVPN subprocess lifecycle and IP verification                  |
+| `storage/state.py`   | Persist and restore connection state                              |
+| `utils/templates.py` | Locate and cache the bundled `.ovpn` config files                 |
+| `exceptions.py`      | `VPNError`, `VPNConnectionError`, `VPNAPIError`, and friends      |
 
 ## Environment variables
 
-| Variable | Purpose |
-|----------|---------|
-| `NORD_USER` (or `NORDVPN_LOGIN`) | NordVPN service username |
+| Variable                                | Purpose                  |
+| --------------------------------------- | ------------------------ |
+| `NORD_USER` (or `NORDVPN_LOGIN`)        | NordVPN service username |
 | `NORD_PASSWORD` (or `NORDVPN_PASSWORD`) | NordVPN service password |
 
 ## Troubleshooting

@@ -1,5 +1,4 @@
 name: CI
-
 on:
   push:
     branches: [main]
@@ -7,14 +6,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
-
 jobs:
   quality:
     name: Lint & Type Check
@@ -24,29 +20,24 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
       - name: Run Ruff lint
         uses: astral-sh/ruff-action@v3
         with:
           version: "latest"
           args: "check --output-format=github"
-
       - name: Run Ruff format check
         uses: astral-sh/ruff-action@v3
         with:
           version: "latest"
           args: "format --check --respect-gitignore"
-
       - name: Install UV
         uses: astral-sh/setup-uv@v5
         with:
           version: "latest"
           python-version: "3.12"
           enable-cache: true
-
       - name: Type check with mypy
         run: uvx hatch run quality:typecheck
-
   test:
     name: Test (py${{ matrix.python-version }})
     needs: quality
@@ -61,7 +52,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
       - name: Install UV
         uses: astral-sh/setup-uv@v5
         with:
@@ -69,22 +59,16 @@ jobs:
           python-version: ${{ matrix.python-version }}
           enable-cache: true
           cache-suffix: ${{ matrix.os }}-${{ matrix.python-version }}
-
       - name: Install test dependencies
         run: uv pip install --system ".[test]"
-
       - name: Run tests with coverage
         run: >-
-          uv run pytest -n auto --maxfail=1 --disable-warnings
-          --cov-report=xml --cov-config=pyproject.toml
-          --cov=src/nyord_vpn --cov=tests tests/
-
+          uv run pytest -n auto --maxfail=1 --disable-warnings --cov-report=xml --cov-config=pyproject.toml --cov=src/nyord_vpn --cov=tests tests/
       - name: Upload coverage report
         uses: actions/upload-artifact@v4
         with:
           name: coverage-${{ matrix.python-version }}-${{ matrix.os }}
           path: coverage.xml
-
   build:
     name: Build Distribution
     needs: test
@@ -94,17 +78,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
       - name: Install UV
         uses: astral-sh/setup-uv@v5
         with:
           version: "latest"
           python-version: "3.12"
           enable-cache: true
-
       - name: Build distributions
         run: uv run --with build python -m build --outdir dist
-
       - name: Upload distribution artifacts
         uses: actions/upload-artifact@v4
         with:

@@ -10,85 +10,85 @@ dynamic = ["version"] # Version will be supplied by hatch-vcs
 description = "NordVPN client with API fallback support"
 readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "MIT"}
+license = { text = "MIT" }
 keywords = ["vpn", "nordvpn", "security"]
 classifiers = [
-    "Development Status :: 4 - Beta",
-    "Programming Language :: Python",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: Implementation :: CPython",
-    "Programming Language :: Python :: Implementation :: PyPy",
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Programming Language :: Python :: Implementation :: PyPy",
 ]
 
 dependencies = [
-    "njord>=0.0.1",
-    "tenacity>=8.0.0",
-    "backoff>=2.0.0",
-    "rich>=13.4.2",
-    "fire>=0.7.0",
-    "pydantic>=2.10.6",
-    "pydantic-settings>=2.8.0",
-    "requests>=2.31.0",
-    "keyring>=24.2.0",
-    "pycountry>=24.6.1",
-    "psutil>=5.9.5",
-    "python-dotenv>=1.0.0",
-    "aiohttp>=3.11.0",
-    "cryptography>=42.0.0",
-    # "black>=23.7.0", # Replaced by ruff format
-    "bleach>=6.0.0",
-    "build>=0.10.0", # Keep for `python -m build` if needed directly, though hatch build is preferred
-    "certifi>=2023.5.7",
-    "charset-normalizer>=3.2.0",
-    "click>=8.1.5", # fire dependency
-    "docutils>=0.20.1", # readme-renderer dependency
-    "idna>=3.4", # requests dependency
-    "importlib-metadata>=6.8.0", # various tools, pytest
-    "jaraco-classes>=3.3.0", # keyring dependency
-    "markdown-it-py>=3.0.0", # readme-renderer dependency
-    "mdurl>=0.1.2", # markdown-it-py dependency
-    "more-itertools>=9.1.0", # zipp dependency
-    "mypy-extensions>=1.0.0", # mypy dependency
-    "packaging>=23.1", # various tools
-    "pathspec>=0.11.1", # black/ruff uses this
-    "pkginfo>=1.9.6", # twine dependency
-    "platformdirs>=3.9.1", # black/ruff uses this
-    "pygments>=2.15.1", # readme-renderer dependency
-    "pyproject-hooks>=1.0.0", # build dependency
-    "readme-renderer>=40.0", # for twine check
-    "requests-toolbelt>=1.0.0", # twine dependency
-    "rfc3986>=2.0.0", # readme-renderer dependency
-    "six>=1.16.0", # various tools
-    "tomli>=2.0.1", # build dependency
-    "twine>=4.0.2", # for publishing
-    "typing-extensions>=4.7.1", # pydantic, mypy etc.
-    "urllib3>=2.0.3", # requests dependency
-    "webencodings>=0.5.1", # readme-renderer dependency
-    "zipp>=3.16.2", # importlib-metadata dependency
-    "loguru>=0.7.3",
-    # "vulture>=2.14", # Dev tool, move to hatch env
-    "scrape-bing>=0.1.2.1",
+  "njord>=0.0.1",
+  "tenacity>=8.0.0",
+  "backoff>=2.0.0",
+  "rich>=13.4.2",
+  "fire>=0.7.0",
+  "pydantic>=2.10.6",
+  "pydantic-settings>=2.8.0",
+  "requests>=2.31.0",
+  "keyring>=24.2.0",
+  "pycountry>=24.6.1",
+  "psutil>=5.9.5",
+  "python-dotenv>=1.0.0",
+  "aiohttp>=3.11.0",
+  "cryptography>=42.0.0",
+  # "black>=23.7.0", # Replaced by ruff format
+  "bleach>=6.0.0",
+  "build>=0.10.0",             # Keep for `python -m build` if needed directly, though hatch build is preferred
+  "certifi>=2023.5.7",
+  "charset-normalizer>=3.2.0",
+  "click>=8.1.5",              # fire dependency
+  "docutils>=0.20.1",          # readme-renderer dependency
+  "idna>=3.4",                 # requests dependency
+  "importlib-metadata>=6.8.0", # various tools, pytest
+  "jaraco-classes>=3.3.0",     # keyring dependency
+  "markdown-it-py>=3.0.0",     # readme-renderer dependency
+  "mdurl>=0.1.2",              # markdown-it-py dependency
+  "more-itertools>=9.1.0",     # zipp dependency
+  "mypy-extensions>=1.0.0",    # mypy dependency
+  "packaging>=23.1",           # various tools
+  "pathspec>=0.11.1",          # black/ruff uses this
+  "pkginfo>=1.9.6",            # twine dependency
+  "platformdirs>=3.9.1",       # black/ruff uses this
+  "pygments>=2.15.1",          # readme-renderer dependency
+  "pyproject-hooks>=1.0.0",    # build dependency
+  "readme-renderer>=40.0",     # for twine check
+  "requests-toolbelt>=1.0.0",  # twine dependency
+  "rfc3986>=2.0.0",            # readme-renderer dependency
+  "six>=1.16.0",               # various tools
+  "tomli>=2.0.1",              # build dependency
+  "twine>=4.0.2",              # for publishing
+  "typing-extensions>=4.7.1",  # pydantic, mypy etc.
+  "urllib3>=2.0.3",            # requests dependency
+  "webencodings>=0.5.1",       # readme-renderer dependency
+  "zipp>=3.16.2",              # importlib-metadata dependency
+  "loguru>=0.7.3",
+  # "vulture>=2.14", # Dev tool, move to hatch env
+  "scrape-bing>=0.1.2.1",
 ]
 
 [project.optional-dependencies]
 # Dev dependencies are now managed within hatch environments for better isolation
 # However, keeping a minimal set here can be useful for some workflows or IDE integrations
 dev = [
-    "pre-commit>=3.6.0",
-    "ruff>=0.9.7", # Keeping ruff here for IDEs
-    "mypy>=1.0.0", # Keeping mypy here for IDEs
-    "vulture>=2.10", # For dead code detection
+  "pre-commit>=3.6.0",
+  "ruff>=0.9.7",       # Keeping ruff here for IDEs
+  "mypy>=1.0.0",       # Keeping mypy here for IDEs
+  "vulture>=2.10",     # For dead code detection
 ]
 
 test = [
-    "pytest>=7.0.0",
-    "pytest-cov>=4.0.0",
-    "pytest-asyncio>=0.25.0",
-    "pytest-mock>=3.12.0",
-    "pytest-timeout>=2.3.0",
-    "pytest-xdist>=3.5.0",
+  "pytest>=7.0.0",
+  "pytest-cov>=4.0.0",
+  "pytest-asyncio>=0.25.0",
+  "pytest-mock>=3.12.0",
+  "pytest-timeout>=2.3.0",
+  "pytest-xdist>=3.5.0",
 ]
 
 [project.scripts]
@@ -115,12 +115,7 @@ path = "src/nyord_vpn/__version__.py"
 packages = ["src/nyord_vpn"]
 
 [tool.hatch.envs.default]
-dependencies = [
-  "pytest",
-  "pytest-cov",
-  "ruff",
-  "mypy",
-]
+dependencies = ["pytest", "pytest-cov", "ruff", "mypy"]
 [tool.hatch.envs.default.scripts]
 check = "pytest tests/"
 
@@ -128,33 +123,24 @@ check = "pytest tests/"
 python = ["3.10", "3.11", "3.12"]
 
 [tool.hatch.envs.quality]
-dependencies = [
-    "ruff",
-    "mypy>=1.0.0",
-    "vulture",
-]
+dependencies = ["ruff", "mypy>=1.0.0", "vulture"]
 [tool.hatch.envs.quality.scripts]
 format = "ruff format src/nyord_vpn tests"
 lint = "ruff check src/nyord_vpn tests"
 fix = "ruff check --fix --unsafe-fixes src/nyord_vpn tests && ruff format src/nyord_vpn tests"
 typecheck = "mypy src/nyord_vpn"
 deadcode = "vulture src/nyord_vpn --min-confidence 80"
-all = [
-    "format",
-    "lint",
-    "typecheck",
-    "deadcode"
-]
+all = ["format", "lint", "typecheck", "deadcode"]
 # Consider adding "fix" to "all" or having a separate "fix-all" script
 
 [tool.hatch.envs.test]
 dependencies = [
-    "pytest>=7.0.0",
-    "pytest-cov>=4.0.0",
-    "pytest-asyncio>=0.25.0",
-    "pytest-mock>=3.12.0",
-    "pytest-timeout>=2.3.0",
-    "pytest-xdist>=3.5.0",
+  "pytest>=7.0.0",
+  "pytest-cov>=4.0.0",
+  "pytest-asyncio>=0.25.0",
+  "pytest-mock>=3.12.0",
+  "pytest-timeout>=2.3.0",
+  "pytest-xdist>=3.5.0",
 ]
 [tool.hatch.envs.test.scripts]
 default = "pytest {args:tests/}"
@@ -189,39 +175,129 @@ line-length = 88
 
 [tool.ruff.lint]
 select = [
-    "A", "ANN", "ARG", "ASYNC", "B", "C", "C4", "C90", "COM", "D", "DTZ", # Removed DOC
-    "E", "ERA", "EXE", "F", "FA", "FBT", "FIX", "FLY", "FURB", "I", "ICN",
-    "INP", "ISC", "N", "NPY", "PD", "PERF", "PIE", "PL", "PLC", "PLE", "PLR",
-    "PLW", "PT", "PTH", "PYI", "Q", "RET", "RSE", "RUF", "S", "SIM", "SLF",
-    "T", "TC", "TD", "TID", "TRY", "UP", "W", "YTT",
+  "A",
+  "ANN",
+  "ARG",
+  "ASYNC",
+  "B",
+  "C",
+  "C4",
+  "C90",
+  "COM",
+  "D",
+  "DTZ",   # Removed DOC
+  "E",
+  "ERA",
+  "EXE",
+  "F",
+  "FA",
+  "FBT",
+  "FIX",
+  "FLY",
+  "FURB",
+  "I",
+  "ICN",
+  "INP",
+  "ISC",
+  "N",
+  "NPY",
+  "PD",
+  "PERF",
+  "PIE",
+  "PL",
+  "PLC",
+  "PLE",
+  "PLR",
+  "PLW",
+  "PT",
+  "PTH",
+  "PYI",
+  "Q",
+  "RET",
+  "RSE",
+  "RUF",
+  "S",
+  "SIM",
+  "SLF",
+  "T",
+  "TC",
+  "TD",
+  "TID",
+  "TRY",
+  "UP",
+  "W",
+  "YTT",
 ]
 ignore = [
-    "ARG001", "COM812", "D203", "D213", "E501", "I001", "RUF001", "PLR2004",
-    "EXE003", "ISC001", "S101", # Removed ANN101, ANN102
-    # Pragmatic relaxations for a legacy macOS OpenVPN CLI. This tool shells out
-    # to `openvpn` and `sudo` by design, wraps a lot of partial-failure network
-    # logic, and predates several ruff opinion rules. Enforcing these would mean
-    # rewriting working connection code, not fixing bugs — out of scope here.
-    "TRY003", "TRY300", "TRY301", "TRY401",  # long/inline exception messages, else-after-return in try
-    "B904",                                    # raise ... from ... in except (chaining preference)
-    "C901", "PLR0911", "PLR0912", "PLR0913", "PLR0915",  # complexity of connection/retry code
-    "ANN401", "ANN003",                        # Any / **kwargs typing
-    "FBT001", "FBT002",                        # boolean positional args (verbose/dry_run flags)
-    "S603", "S607", "S110", "S311",            # subprocess/partial-path/try-pass/PRNG: inherent to a VPN launcher
-    "PERF203",                                 # try/except in loop (retry loops)
-    "D100", "D107", "D401",                    # module/__init__ docstring pedantry
-    "E701", "SIM102", "SIM105", "ARG002",
-    "DTZ005", "DTZ006",                        # naive datetimes in cache TTL math
-    "PLC0415",                                 # deferred imports
-    "ERA001",                                  # commented-out code (tracked as cleanup in TODO.md)
-    "PTH101", "PTH103", "PTH110", "PTH111", "PTH118", "PTH120", "PTH123",  # os.path vs pathlib
+  "ARG001",
+  "COM812",
+  "D203",
+  "D213",
+  "E501",
+  "I001",
+  "RUF001",
+  "PLR2004",
+  "EXE003",
+  "ISC001",
+  "S101",    # Removed ANN101, ANN102
+  # Pragmatic relaxations for a legacy macOS OpenVPN CLI. This tool shells out
+  # to `openvpn` and `sudo` by design, wraps a lot of partial-failure network
+  # logic, and predates several ruff opinion rules. Enforcing these would mean
+  # rewriting working connection code, not fixing bugs — out of scope here.
+  "TRY003",
+  "TRY300",
+  "TRY301",
+  "TRY401",  # long/inline exception messages, else-after-return in try
+  "B904",    # raise ... from ... in except (chaining preference)
+  "C901",
+  "PLR0911",
+  "PLR0912",
+  "PLR0913",
+  "PLR0915", # complexity of connection/retry code
+  "ANN401",
+  "ANN003",  # Any / **kwargs typing
+  "FBT001",
+  "FBT002",  # boolean positional args (verbose/dry_run flags)
+  "S603",
+  "S607",
+  "S110",
+  "S311",    # subprocess/partial-path/try-pass/PRNG: inherent to a VPN launcher
+  "PERF203", # try/except in loop (retry loops)
+  "D100",
+  "D107",
+  "D401",    # module/__init__ docstring pedantry
+  "E701",
+  "SIM102",
+  "SIM105",
+  "ARG002",
+  "DTZ005",
+  "DTZ006",  # naive datetimes in cache TTL math
+  "PLC0415", # deferred imports
+  "ERA001",  # commented-out code (tracked as cleanup in TODO.md)
+  "PTH101",
+  "PTH103",
+  "PTH110",
+  "PTH111",
+  "PTH118",
+  "PTH120",
+  "PTH123",  # os.path vs pathlib
 ]
 fixable = ["ALL"]
 unfixable = []
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["S101", "S105", "S106", "SLF001", "ANN001", "ANN201", "ANN202"] # test asserts, fake creds, private-member access
-"src/nyord_vpn/network/server.py" = ["SLF001"] # transforms across its own internal helpers
+"tests/*" = [
+  "S101",
+  "S105",
+  "S106",
+  "SLF001",
+  "ANN001",
+  "ANN201",
+  "ANN202",
+] # test asserts, fake creds, private-member access
+"src/nyord_vpn/network/server.py" = [
+  "SLF001",
+] # transforms across its own internal helpers
 "src/nyord_vpn/__main__.py" = ["T201"]
 "src/nyord_vpn/__init__.py" = ["F401"]
 "src/nyord_vpn/__version__.py" = ["ALL"]
@@ -239,20 +315,20 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 console_output_style = "progress"
 filterwarnings = [
-    "ignore::DeprecationWarning",
-    "ignore::UserWarning",
-    "ignore::pytest.PytestDeprecationWarning",
+  "ignore::DeprecationWarning",
+  "ignore::UserWarning",
+  "ignore::pytest.PytestDeprecationWarning",
 ]
 log_cli = true
 log_cli_level = "INFO"
 markers = [
-    "benchmark: marks tests as benchmarks (select with '-m benchmark')",
-    "unit: mark a test as a unit test",
-    "integration: mark a test as an integration test",
-    "async_test: mark a test as an async test",
-    "config: mark a test as a configuration test",
-    "connection: mark a test as a connection test",
-    "security: mark a test as a security test",
+  "benchmark: marks tests as benchmarks (select with '-m benchmark')",
+  "unit: mark a test as a unit test",
+  "integration: mark a test as an integration test",
+  "async_test: mark a test as an async test",
+  "config: mark a test as a configuration test",
+  "connection: mark a test as a connection test",
+  "security: mark a test as a security test",
 ]
 testpaths = ["tests"]
 timeout = 30
@@ -266,20 +342,20 @@ source = ["nyord_vpn"]
 branch = true
 parallel = true
 omit = [
-    "src/nyord_vpn/__main__.py",
-    "src/nyord_vpn/__version__.py",
-    "src/nyord_vpn/exceptions.py",
-    "*/tests/*",
-    "*/__init__.py"
+  "src/nyord_vpn/__main__.py",
+  "src/nyord_vpn/__version__.py",
+  "src/nyord_vpn/exceptions.py",
+  "*/tests/*",
+  "*/__init__.py",
 ]
 
 [tool.coverage.report]
 exclude_lines = [
-    "pragma: no cover",
-    "if __name__ == .__main__.:",
-    "if TYPE_CHECKING:",
-    "raise NotImplementedError",
-    "@(abc\\.)?abstractmethod",
+  "pragma: no cover",
+  "if __name__ == .__main__.:",
+  "if TYPE_CHECKING:",
+  "raise NotImplementedError",
+  "@(abc\\.)?abstractmethod",
 ]
 # Honest floor for the fully-mocked unit suite (actual: ~57%). The remaining
 # gap is the OpenVPN subprocess lifecycle (network/vpn.py connect/setup_connection,
@@ -295,9 +371,7 @@ min_time = 0.1
 histogram = true
 storage = "file"
 save-data = true
-compare = [
-    "min", "max", "mean", "stddev", "median", "iqr", "ops", "rounds",
-]
+compare = ["min", "max", "mean", "stddev", "median", "iqr", "ops", "rounds"]
 
 [tool.hatch.build.hooks.vcs]
 version-file = "src/nyord_vpn/__version__.py"

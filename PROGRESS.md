@@ -7,10 +7,10 @@ This progress report tracks the refactoring of the nyord-vpn codebase.
 The primary focus of the refactoring effort is to:
 
 1. Improve code quality and maintainability
-2. Enhance error handling and user feedback
-3. Strengthen security with better validation and randomization
-4. Update the API interface for better usability
-5. Add comprehensive documentation and testing
+1. Enhance error handling and user feedback
+1. Strengthen security with better validation and randomization
+1. Update the API interface for better usability
+1. Add comprehensive documentation and testing
 
 Current status: Completed initial refactoring of API and core modules. Focus now shifts to improving error handling, fixing test failures, and breaking down complex methods.
 
@@ -35,7 +35,7 @@ Current status: Completed initial refactoring of API and core modules. Focus now
   - [x] Replace random module with secrets module for secure randomization
   - [x] Fix type compatibility issues:
     - [x] Fix Technology type in server_technologies creation
-    - [x] Fix parameter type in _select_diverse_servers function 
+    - [x] Fix parameter type in \_select_diverse_servers function
     - [x] Fix return type in get_country_info function
   - [x] Address security issues in subprocess calls by enhancing hostname validation
   - [x] Add comprehensive type hints for return types, parameters and variables
@@ -50,20 +50,26 @@ Current status: Completed initial refactoring of API and core modules. Focus now
 #### Core Module - `client.py`
 
 - [x] Minimize output messages when `--verbose` is not used
+
   - [x] Update logging configuration to respect the verbose flag
   - [x] Modify command outputs to show minimalistic format (IPADDRESS: VPNSERVERNAME or IPADDRESS: -)
   - [x] Implement helper method for generating minimal output
   - [x] Ensure verbose mode properly enables detailed logging
 
 - [x] Improve error handling and user feedback
+
   - [x] Add more detailed error messages with troubleshooting steps
   - [x] Implement proper exception handling with specific exception types
   - [x] Add recovery suggestions in error messages
+
 - [ ] Break down complex methods into smaller helper functions
+
   - [ ] Refactor the `go()` method into smaller functions for each step
   - [ ] Extract connection validation logic into separate functions
   - [ ] Create helper functions for environment variable handling
+
 - [ ] Fix boolean arguments and other linting issues
+
   - [ ] Make all boolean parameters keyword-only arguments
   - [ ] Fix type annotations for better static analysis
   - [ ] Add proper validation for function parameters
@@ -134,30 +140,35 @@ Current status: Completed initial refactoring of API and core modules. Focus now
 Based on test failures and prioritized tasks:
 
 1. **Implement minimalistic output format when --verbose is not used**
+
    - Modify logging configuration to only show debug/info logs when --verbose is enabled
    - Update Client.go(), Client.bye(), and Client.info() methods to use minimalistic output format
    - Create helper function to generate minimalistic output string in format "IPADDRESS: VPNSERVERNAME" or "IPADDRESS: -"
    - Test output with and without --verbose flag
 
-2. **Fix OpenVPN TCP validation issue in server_manager.py**
+1. **Fix OpenVPN TCP validation issue in server_manager.py**
+
    - The `_is_valid_server()` method incorrectly returns `True` for servers without OpenVPN TCP support
    - Update logic to properly check for OpenVPN TCP in technologies list
    - Add logging to diagnose validation failures
 
-3. **Fix model relationship issues in test fixtures**
+1. **Fix model relationship issues in test fixtures**
+
    - Update sample fixtures to include relationships:
      - Add server-to-group relationships in sample_server fixture
      - Add server-to-location relationships in sample_server fixture
      - Add proper type field to Group model
    - Modify fixture functions to establish relationships properly
 
-4. **Fix import errors in integration tests**
+1. **Fix import errors in integration tests**
+
    - Update import statements:
      - Change `from nyord_vpn.core.exceptions import ...` to `from nyord_vpn.exceptions import ...`
      - Replace `VPNClient` references with `Client`
    - Fix mock setup in test_server_manager.py to simulate correct API response structure
 
-5. **Refactor Client.go() method**
+1. **Refactor Client.go() method**
+
    - Extract server selection logic
    - Create dedicated method for connection validation
    - Implement retry logic with proper error handling
@@ -195,7 +206,7 @@ Addressing these issues will improve test reliability and code quality, providin
        return True
    ```
 
-2. **Update test fixtures**
+1. **Update test fixtures**
 
    ```python
    @pytest.fixture
@@ -214,14 +225,14 @@ Addressing these issues will improve test reliability and code quality, providin
        }
    ```
 
-3. **Fix integration test imports**
+1. **Fix integration test imports**
 
    ```python
    from nyord_vpn.exceptions import VPNError, VPNConnectionError
    from nyord_vpn.core.client import Client
    ```
 
-4. **Fix mock setup in test_server_manager.py**
+1. **Fix mock setup in test_server_manager.py**
 
    ```python
    mock_api_client.get_servers.return_value = (
